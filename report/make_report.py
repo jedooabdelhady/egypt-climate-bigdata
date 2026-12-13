@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
@@ -35,17 +35,69 @@ COURSE = "Big Data Analytics"
 TITLE = "A Century of Egyptian Weather"
 SUBTITLE = ("An End-to-End Big Data Pipeline over NOAA GHCN-Daily: HDFS Storage, "
             "PySpark Processing, MapReduce Benchmarking and MLlib Forecasting")
+# (name in Arabic, Latin transliteration used if no Arabic font is available, ID)
 TEAM = [
-    ("Abdullatif Abdelhady Abdullatif", "23011983"),
-    ("[team member 2]", "[ID]"),
-    ("[team member 3]", "[ID]"),
-    ("[team member 4]", "[ID]"),
-    ("[team member 5]", "[ID]"),
-    ("[team member 6]", "[ID]"),
-    ("[team member 7]", "[ID]"),
+    ("عبداللطيف عبدالهادي عبداللطيف عثمان", "Abdullatif Abdelhady Abdullatif Othman", "23011983"),
+    ("ايمن عبد الوهاب عبد الله احمد", "Ayman Abdelwahab Abdullah Ahmed", "23011986"),
+    ("معاذ عصام الدين حسن محمد كاجور", "Moaz Essam Eldin Hassan Mohamed Kajour", "22012191"),
+    ("محمود صلاح ابراهيم طلحه", "Mahmoud Salah Ibrahim Talha", "23012162"),
+    ("حسن هاشم محمد حسن", "Hassan Hashim Mohamed Hassan", "23012159"),
+    ("مصعب ناجي محجوب بابكر", "Musab Nagi Mahgoub Babiker", "23012297"),
+    ("البراء امير محمد علي", "Elbaraa Amir Mohamed Ali", "23012051"),
 ]
 SUBMISSION_DATE = "14 December 2026"
 REPO_URL = "https://github.com/jedooabdelhady/egypt-climate-bigdata"
+
+# --------------------------------------------------------------------------- #
+#  Arabic rendering for the team names.
+#
+#  reportlab's built-in fonts carry no Arabic glyphs and it does no complex-text
+#  shaping, so Arabic has to be (a) rendered with an embedded TrueType font that
+#  has the glyphs and (b) reshaped into presentation forms and reordered for
+#  right-to-left before it is handed to reportlab.  If neither a font nor the
+#  shaping libraries are available, the Latin transliteration is used instead so
+#  that the report still builds on any machine.
+# --------------------------------------------------------------------------- #
+ARABIC_FONT_CANDIDATES = [
+    ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf"),
+    ("C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/tahomabd.ttf"),
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ("/Library/Fonts/Arial Unicode.ttf", "/Library/Fonts/Arial Unicode.ttf"),
+]
+ARABIC_FONT = None
+
+
+def _setup_arabic():
+    """Register an Arabic-capable TrueType font; return its name or None."""
+    global ARABIC_FONT
+    try:
+        import arabic_reshaper  # noqa: F401
+        from bidi.algorithm import get_display  # noqa: F401
+    except ImportError:
+        return None
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
+    for regular, bold in ARABIC_FONT_CANDIDATES:
+        if Path(regular).exists():
+            try:
+                pdfmetrics.registerFont(TTFont("ArabicText", regular))
+                if Path(bold).exists():
+                    pdfmetrics.registerFont(TTFont("ArabicText-Bold", bold))
+                ARABIC_FONT = "ArabicText"
+                return ARABIC_FONT
+            except Exception:
+                continue
+    return None
+
+
+def shape_arabic(text: str) -> str:
+    """Reshape Arabic into presentation forms and apply the bidi algorithm."""
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    return get_display(arabic_reshaper.reshape(text))
+
 
 INK = colors.HexColor("#1a1a1a")
 ACCENT = colors.HexColor("#0072B2")
@@ -77,6 +129,8 @@ S = {
     "cellh": ParagraphStyle("cellh", parent=_base["Normal"], fontSize=7.4, leading=9.6,
                             textColor=colors.white, fontName="Helvetica-Bold"),
 }
+S["cell_ar"] = ParagraphStyle("cell_ar", parent=S["cell"], fontSize=9.5, leading=14,
+                              alignment=TA_RIGHT)
 
 story: list = []
 
@@ -139,6 +193,8 @@ def page_decoration(canvas, doc):
 
 
 def main() -> int:
+    font = _setup_arabic()
+    print(f"Arabic font: {font or 'not available - using transliteration'}")
     findings = json.loads((TAB / "key_findings.json").read_text(encoding="utf-8"))
     cleaning = pd.read_csv(TAB / "phase2_cleaning_log.csv")
     timing = pd.read_csv(TAB / "phase3_timing.csv")
@@ -175,8 +231,29 @@ def main() -> int:
     story.append(Paragraph(TITLE, S["title"]))
     story.append(Paragraph(SUBTITLE, S["subtitle"]))
     gap(10)
-    table([["Student", "ID"]] + [[n, i] for n, i in TEAM],
-          widths=[10.6 * cm, 4.6 * cm])
+    team_rows = [[Paragraph("Student", S["cellh"]), Paragraph("ID", S["cellh"])]]
+    ar_style = ParagraphStyle("cell_ar_live", parent=S["cell"], fontSize=9.5,
+                              leading=14, alignment=TA_RIGHT,
+                              fontName=ARABIC_FONT or "Helvetica")
+    for arabic, latin, student_id in TEAM:
+        if ARABIC_FONT:
+            name = Paragraph(shape_arabic(arabic), ar_style)
+        else:
+            name = Paragraph(latin, S["cell"])
+        team_rows.append([name, Paragraph(student_id, S["cell"])])
+    t = Table(team_rows, colWidths=[10.6 * cm, 4.6 * cm], hAlign="LEFT", repeatRows=1)
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), ACCENT),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, BAND]),
+        ("GRID", (0, 0), (-1, -1), 0.4, RULE),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
+    ]))
+    story.append(t)
+    gap(6)
     gap(8)
     table([["Dataset", "NOAA GHCN-Daily — Egypt subset (23 stations, 1884–2026)"],
            ["Records", "911,667 observations · 909,787 after cleaning"],
@@ -818,7 +895,7 @@ def main() -> int:
         str(out), pagesize=A4,
         leftMargin=2 * cm, rightMargin=2 * cm,
         topMargin=1.8 * cm, bottomMargin=2.2 * cm,
-        title=TITLE, author=", ".join(n for n, _ in TEAM),
+        title=TITLE, author=", ".join(latin for _, latin, _ in TEAM),
         subject=f"{COURSE} Final Project",
     )
     doc.build(story, onFirstPage=page_decoration, onLaterPages=page_decoration)

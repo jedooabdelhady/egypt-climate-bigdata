@@ -1,5 +1,19 @@
 # Submission checklist
 
+## Team
+
+| # | الاسم | الرقم الجامعي |
+|---|---|---|
+| 1 | عبداللطيف عبدالهادي عبداللطيف عثمان | 23011983 |
+| 2 | ايمن عبد الوهاب عبد الله احمد | 23011986 |
+| 3 | معاذ عصام الدين حسن محمد كاجور | 22012191 |
+| 4 | محمود صلاح ابراهيم طلحه | 23012162 |
+| 5 | حسن هاشم محمد حسن | 23012159 |
+| 6 | مصعب ناجي محجوب بابكر | 23012297 |
+| 7 | البراء امير محمد علي | 23012051 |
+
+Seven students, which meets the brief's 7–10 requirement.
+
 Every requirement in the project brief, and where it is satisfied.
 
 ## Phase 1 — Problem Definition, Dataset Acquisition & Storage
@@ -81,10 +95,8 @@ Track chosen: **Machine Learning using MLlib**.
 
 ## Before you submit
 
-1. **Fill in the team names.** Edit `TEAM` at the top of `report/make_report.py`, then
-   re-run `python report/make_report.py`. The brief requires 7–10 students.
-2. **Check the repository URL.** `REPO_URL` in `report/make_report.py` and the links in
+1. **Check the repository URL.** `REPO_URL` in `report/make_report.py` and the links in
    `README.md` and `colab/BDA_Hadoop_HDFS_Spark.ipynb` assume
    `github.com/jedooabdelhady/egypt-climate-bigdata`.
-3. **Zip the folder** for the submission form. The raw data is deliberately excluded —
+2. **Zip the folder** for the submission form. The raw data is deliberately excluded —
    `src/phase1_acquisition/download_noaa.py` reproduces it from NOAA in about a minute.
