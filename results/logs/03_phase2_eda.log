@@ -1,0 +1,66 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/13 12:53:39 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/13 12:53:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+Spark 4.3.0
+
+station-day rows: 311,323
+date range      : 1884-01-01 -> 2026-12-05
+
+  [tab] results\tables\phase2_descriptive_stats.csv  (8 rows)
+summary            tmax_c             tmin_c      tavg_filled_c       temp_range_c            prcp_mm
+  count            262973             269235             287514             233290             195818
+   mean 28.92631677016529 15.923105465484936 22.589837016631524 13.099069398603019 0.1612022388135902
+ stddev  7.16516472619054  6.324769396993987  6.595250436882445 4.2146754540297735 1.9686124248683887
+    min               6.0               -5.0                3.0                0.0                0.0
+    25%              23.0               10.9 16.900000000000002               10.0                0.0
+    50%              29.0               16.2               23.0               13.0                0.0
+    75%              34.5               21.0               27.6               16.0                0.0
+    max              50.0               35.4               43.1               32.8              141.0 
+
+  [tab] results\tables\q1_annual_mean_by_region.csv  (400 rows)
+  [tab] results\tables\q1_national_annual_trend.csv  (97 rows)
+  [fig] results\figures\q1_national_temperature_trend.png
+  [fig] results\figures\q1_region_temperature_trend.png
+  [tab] results\tables\q2_monthly_climatology_by_governorate.csv  (156 rows)
+  [fig] results\figures\q2_monthly_climatology_heatmap.png
+  [tab] results\tables\q3_hot_days_by_decade_region.csv  (53 rows)
+  [tab] results\tables\q3_hot_days_national.csv  (11 rows)
+  [fig] results\figures\q3_hot_days_by_decade.png
+  [tab] results\tables\q4_diurnal_range_by_region_season.csv  (32 rows)
+  [fig] results\figures\q4_diurnal_range.png
+  [tab] results\tables\q5_rainfall_by_governorate.csv  (13 rows)
+  [fig] results\figures\q5_rainfall_by_governorate.png
+  [tab] results\tables\phase2_station_coverage.csv  (23 rows)
+  [fig] results\figures\phase2_station_coverage.png
+
+Phase 2 EDA complete.
+SUCCESS: The process with PID 25816 (child process of PID 20184) has been terminated.
+SUCCESS: The process with PID 20184 (child process of PID 21176) has been terminated.
+SUCCESS: The process with PID 21176 (child process of PID 25340) has been terminated.
+
+real	0m25.791s
+user	0m0.015s
+sys	0m0.015s

@@ -1,0 +1,157 @@
+governorate,month,mean_tmax_c,n
+Matrouh,4,26.48,4761
+Ismailia,10,30.29,1020
+Minya,10,31.36,1184
+Red Sea,10,32.3,1298
+New Valley,2,24.2,2728
+Matrouh,9,32.17,4663
+Aswan,9,39.71,1340
+Port Said,6,28.97,1435
+Port Said,9,30.43,1320
+Alexandria,3,21.15,1395
+Aswan,6,41.6,1374
+Red Sea,12,24.59,1306
+Ismailia,9,32.8,1005
+Minya,9,34.85,1187
+Qena,4,34.48,370
+Qena,11,28.61,365
+Matrouh,1,18.81,4594
+Aswan,11,29.8,1326
+Aswan,3,30.11,1354
+Aswan,8,41.67,1434
+Matrouh,2,19.93,4196
+Matrouh,5,29.61,4909
+Giza,6,35.16,943
+Giza,1,19.94,985
+Ismailia,8,35.25,1016
+Suez,2,21.2,1163
+Alexandria,6,29.13,1377
+Alexandria,4,24.41,1394
+North Sinai,5,28.49,872
+Red Sea,3,26.61,1281
+Giza,4,28.92,977
+Giza,10,30.38,970
+North Sinai,4,25.91,812
+Minya,8,36.64,1203
+Port Said,1,18.59,1562
+Matrouh,12,20.3,4675
+Matrouh,6,32.6,4754
+Aswan,5,39.09,1408
+New Valley,7,40.02,3182
+Cairo,2,20.8,3089
+Giza,8,35.37,955
+North Sinai,10,29.01,850
+Minya,1,20.32,1174
+New Valley,9,37.59,2965
+Red Sea,5,33.97,1399
+Suez,1,19.95,1234
+Minya,11,26.2,1157
+Qena,5,38.11,407
+Alexandria,1,18.56,1300
+Alexandria,5,27.03,1412
+Port Said,2,19.38,1372
+North Sinai,3,22.14,846
+Minya,2,22.15,1056
+Port Said,3,20.97,1499
+Port Said,10,28.44,1417
+New Valley,6,39.63,3027
+Port Said,11,24.7,1406
+Cairo,3,24.09,3393
+Ismailia,6,34.15,1013
+Suez,10,30.95,1194
+North Sinai,8,32.8,874
+Cairo,1,19.08,3363
+Minya,5,34.76,1225
+Minya,6,36.9,1186
+New Valley,10,33.6,2992
+Aswan,2,25.27,1214
+Port Said,5,26.11,1504
+Cairo,11,25.6,3073
+Suez,6,35.13,1202
+Matrouh,7,33.84,4936
+North Sinai,2,20.11,784
+Red Sea,9,35.66,1219
+Giza,2,21.36,898
+Ismailia,11,25.06,973
+North Sinai,12,21.34,784
+Qena,2,25.29,375
+Aswan,10,36.18,1347
+Giza,9,32.95,915
+Qena,3,29.56,374
+Matrouh,10,29.07,4751
+Aswan,12,24.83,1331
+New Valley,11,27.99,2855
+Red Sea,8,38.12,1287
+Giza,5,33.18,991
+Matrouh,3,22.71,4836
+Cairo,9,32.44,3104
+Suez,12,21.61,1190
+North Sinai,1,19.33,848
+Qena,8,40.78,364
+Suez,11,26.31,1170
+Aswan,1,23.32,1283
+Ismailia,3,23.73,1044
+Ismailia,4,27.72,1005
+Minya,4,30.73,1120
+New Valley,1,22.01,2977
+Ismailia,12,20.75,980
+Suez,7,36.43,1226
+Port Said,8,31.79,1417
+Aswan,4,35.37,1272
+Red Sea,11,28.2,1237
+Matrouh,8,33.9,4976
+Port Said,4,23.33,1454
+Alexandria,2,19.13,1218
+North Sinai,7,32.68,912
+Qena,1,22.45,412
+Red Sea,6,36.64,1289
+Giza,12,21.31,923
+Cairo,4,28.5,3254
+Ismailia,7,35.7,1024
+Suez,4,28.38,1231
+Suez,8,36.46,1188
+Qena,6,40.9,385
+Qena,7,40.79,401
+New Valley,4,33.54,2958
+Red Sea,2,23.92,1219
+Port Said,12,20.44,1458
+Alexandria,9,30.04,1349
+Qena,10,34.99,381
+Red Sea,1,22.93,1279
+Giza,3,24.27,1009
+Cairo,6,34.94,3260
+Cairo,7,35.61,3202
+Ismailia,1,18.76,1046
+Suez,3,24.34,1258
+Alexandria,10,27.9,1317
+Alexandria,12,20.5,1325
+Cairo,10,30.23,3238
+Cairo,12,20.64,3152
+Minya,12,21.68,1220
+New Valley,8,40.07,3156
+New Valley,12,23.42,2964
+Ismailia,2,20.98,940
+North Sinai,11,25.41,820
+Cairo,8,35.01,3180
+Minya,7,36.82,1204
+Red Sea,7,38.05,1282
+Giza,11,25.86,892
+North Sinai,9,31.3,837
+Aswan,7,41.68,1436
+New Valley,3,28.48,3013
+New Valley,5,37.22,3048
+Matrouh,11,24.58,4489
+Port Said,7,31.12,1427
+Ismailia,5,31.46,1044
+Suez,9,33.76,1142
+Qena,9,38.6,339
+Red Sea,4,30.25,1326
+Giza,7,36.04,959
+Suez,5,32.66,1278
+Cairo,5,32.5,3391
+Alexandria,7,30.29,1434
+Alexandria,11,24.24,1321
+North Sinai,6,31.05,883
+Minya,3,25.83,1150
+Alexandria,8,30.91,1440
+Qena,12,23.79,411

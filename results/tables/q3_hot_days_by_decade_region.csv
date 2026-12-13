@@ -1,0 +1,54 @@
+decade,climate_region,hot_days,observed_days,pct_hot_days
+1920,Greater Cairo / Delta,195.0,9278,2.1
+1920,North Coast,14.0,4975,0.28
+1920,Suez Canal,67.0,3163,2.12
+1920,Western Desert Oasis,248.0,2866,8.65
+1930,Greater Cairo / Delta,240.0,10402,2.31
+1930,North Coast,13.0,6134,0.21
+1930,Suez Canal,49.0,3182,1.54
+1930,Western Desert Oasis,266.0,2781,9.56
+1940,Greater Cairo / Delta,120.0,7202,1.67
+1940,North Coast,1.0,2248,0.04
+1940,Suez Canal,54.0,2264,2.39
+1940,Western Desert Oasis,138.0,1868,7.39
+1950,Greater Cairo / Delta,114.0,7340,1.55
+1950,Middle Nile Valley,26.0,569,4.57
+1950,North Coast,5.0,5391,0.09
+1950,Suez Canal,74.0,3981,1.86
+1950,Upper Nile Valley,258.0,553,46.65
+1950,Western Desert Oasis,293.0,3518,8.33
+1960,Greater Cairo / Delta,41.0,1779,2.3
+1960,Middle Nile Valley,88.0,1990,4.42
+1960,North Coast,9.0,4669,0.19
+1960,Upper Nile Valley,844.0,2468,34.2
+1960,Western Desert Oasis,995.0,7744,12.85
+1970,North Coast,0.0,1599,0.0
+1970,Upper Nile Valley,288.0,720,40.0
+1980,Middle Nile Valley,74.0,1183,6.26
+1980,North Coast,4.0,4686,0.09
+1980,Sinai,5.0,1285,0.39
+1980,Upper Nile Valley,698.0,2757,25.32
+1980,Western Desert Oasis,625.0,3722,16.79
+1990,Middle Nile Valley,126.0,3130,4.03
+1990,North Coast,4.0,7098,0.06
+1990,Red Sea Coast,32.0,3245,0.99
+1990,Sinai,14.0,2631,0.53
+1990,Upper Nile Valley,847.0,3088,27.43
+1990,Western Desert Oasis,1849.0,12238,15.11
+2000,Middle Nile Valley,162.0,3486,4.65
+2000,North Coast,8.0,9247,0.09
+2000,Red Sea Coast,183.0,5059,3.62
+2000,Sinai,13.0,3371,0.39
+2000,Upper Nile Valley,1481.0,5084,29.13
+2000,Western Desert Oasis,2057.0,13450,15.29
+2010,Middle Nile Valley,152.0,3379,4.5
+2010,North Coast,17.0,8487,0.2
+2010,Red Sea Coast,432.0,4839,8.93
+2010,Sinai,8.0,2439,0.33
+2010,Upper Nile Valley,1426.0,4902,29.09
+2010,Western Desert Oasis,2004.0,11546,17.36
+2020,North Coast,6.0,3247,0.18
+2020,Red Sea Coast,225.0,2279,9.87
+2020,Sinai,5.0,396,1.26
+2020,Upper Nile Valley,434.0,1131,38.37
+2020,Western Desert Oasis,363.0,1554,23.36

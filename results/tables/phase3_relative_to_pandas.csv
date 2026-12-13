@@ -1,0 +1,5 @@
+input,Hadoop MapReduce,PySpark DataFrame,PySpark RDD,pandas
+10%,1.52,3.45,33.21,1.0
+25%,2.34,2.59,27.47,1.0
+50%,3.69,2.95,28.58,1.0
+100%,4.71,2.15,24.01,1.0

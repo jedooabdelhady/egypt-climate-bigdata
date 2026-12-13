@@ -1,0 +1,21 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/13 12:54:24 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/13 12:54:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+[ok] mr_input_full.csv: 262,973 rows, 10,530,548 bytes
+[ok] mr_input_10pct.csv: 26,297 rows, 1,053,111 bytes
+[ok] mr_input_25pct.csv: 65,743 rows, 2,634,400 bytes
+[ok] mr_input_50pct.csv: 131,486 rows, 5,266,468 bytes
+
+real	0m17.192s
+user	0m0.000s
+sys	0m0.031s
+SUCCESS: The process with PID 26556 (child process of PID 25176) has been terminated.
+SUCCESS: The process with PID 25176 (child process of PID 27876) has been terminated.
+SUCCESS: The process with PID 27876 (child process of PID 9676) has been terminated.

@@ -1,0 +1,33 @@
+climate_region,season,mean_range_c,n
+Greater Cairo / Delta,Autumn,12.41,11322
+Greater Cairo / Delta,Spring,14.85,12378
+Greater Cairo / Delta,Summer,14.48,11356
+Greater Cairo / Delta,Winter,11.96,11716
+Middle Nile Valley,Autumn,14.49,3213
+Middle Nile Valley,Spring,17.02,3165
+Middle Nile Valley,Summer,15.31,3227
+Middle Nile Valley,Winter,15.17,3106
+North Coast,Autumn,8.93,13131
+North Coast,Spring,9.67,13637
+North Coast,Summer,8.58,13809
+North Coast,Winter,9.17,12815
+Red Sea Coast,Autumn,9.49,3044
+Red Sea Coast,Spring,10.78,3282
+Red Sea Coast,Summer,10.22,3241
+Red Sea Coast,Winter,10.02,3036
+Sinai,Autumn,12.29,1867
+Sinai,Spring,13.46,1798
+Sinai,Summer,11.81,2079
+Sinai,Winter,12.63,1688
+Suez Canal,Autumn,12.34,6153
+Suez Canal,Spring,13.78,6617
+Suez Canal,Summer,14.1,6127
+Suez Canal,Winter,11.29,6319
+Upper Nile Valley,Autumn,14.68,4381
+Upper Nile Valley,Spring,15.78,4400
+Upper Nile Valley,Summer,15.06,4635
+Upper Nile Valley,Winter,14.3,4318
+Western Desert Oasis,Autumn,15.57,14074
+Western Desert Oasis,Spring,17.2,14587
+Western Desert Oasis,Summer,16.54,14919
+Western Desert Oasis,Winter,15.68,13850

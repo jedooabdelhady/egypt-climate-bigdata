@@ -1,0 +1,84 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/13 12:54:05 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/13 12:54:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\sql\pandas\conversion.py:324: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+balanced panel: 7 stations reporting in both 1961-1990 and 1996-2025
+
+ station_id    station_name governorate       climate_region  tmax_early  tmax_late  tmax_delta  tmin_delta  range_delta  pct_hot_early  pct_hot_late
+EG000062414           ASWAN       Aswan    Upper Nile Valley       33.84      34.65        0.81        1.93        -1.04          29.46         34.96
+EG000062432          DAKHLA  New Valley Western Desert Oasis       32.23      32.83        0.60        1.79        -1.08          17.41         21.67
+EGM00062318 ALEXANDRIA INTL  Alexandria          North Coast       25.27      25.66        0.40        0.86        -0.46           0.15          0.14
+EG000062417            SIWA     Matrouh Western Desert Oasis       29.94      30.33        0.39        1.25        -0.91           6.67          8.82
+EGM00062435          KHARGA  New Valley Western Desert Oasis       33.10      33.45        0.35        1.55        -1.01          21.76         25.15
+EG000062306    MERSA MATRUH     Matrouh          North Coast       24.49      24.71        0.22        0.75        -0.51           0.04          0.03
+EGM00062387           MINYA       Minya   Middle Nile Valley       30.30      29.87       -0.43        1.34        -1.72           4.96          4.57 
+
+  [fig] C:\Users\hp\new\big-data-project\results\figures\insight_balanced_warming.png
+       climate_region  mean_tmax  mean_diurnal_range  pct_hot_days  days
+    Upper Nile Valley      34.02               14.96         30.31 20703
+ Western Desert Oasis      31.43               16.26         14.29 62733
+        Red Sea Coast      30.97               10.14          5.65 15422
+   Middle Nile Valley      29.96               15.49          4.56 14066
+           Suez Canal      28.55               12.88          1.57 26586
+Greater Cairo / Delta      28.36               13.45          1.89 48300
+                Sinai      26.78               12.52          0.44 10122
+          North Coast      25.09                9.09          0.12 65041 
+
+window           early   late  change
+station_name                         
+ALEXANDRIA INTL    0.4    0.4     0.0
+ASWAN             72.2  100.0    27.8
+DAKHLA            34.2   59.1    24.9
+EL ARISH INTL      0.8    1.1     0.3
+FARAFRA           11.4   28.5    17.0
+HURGHADA           3.0   13.3    10.3
+KHARGA            42.8   78.5    35.7
+MERSA MATRUH       0.1    0.1     0.0
+MINYA              7.6   12.7     5.1
+SIWA              14.9   28.2    13.2 
+
+key findings:
+  balanced_panel_stations: 7
+  early_window: 1961-1990
+  late_window: 1996-2025
+  mean_tmax_change_c: 0.33
+  mean_tmin_change_c: 1.35
+  mean_range_change_c: -0.96
+  stations_that_warmed: 6
+  fastest_warming_station: ASWAN
+  fastest_warming_delta_c: 0.81
+  hot_day_pct_early: 11.49
+  hot_day_pct_late: 13.62
+  hottest_region: Upper Nile Valley
+  hottest_region_tmax: 34.02
+  coolest_region: North Coast
+  coolest_region_tmax: 25.09
+  region_tmax_spread_c: 8.93
+  widest_diurnal_region: Western Desert Oasis
+  widest_diurnal_range_c: 16.26
+  narrowest_diurnal_region: North Coast
+  narrowest_diurnal_range_c: 9.09
+  mean_hot_days_per_year_early: 18.7
+  mean_hot_days_per_year_late: 32.2
+  extra_hot_days_per_year: 13.4
+  wettest_governorate: Matrouh
+  wettest_mm: 117.0
+  driest_governorate: Aswan
+  rain_winter_share_pct: 84.7
+SUCCESS: The process with PID 7496 (child process of PID 15724) has been terminated.
+SUCCESS: The process with PID 15724 (child process of PID 2568) has been terminated.
+SUCCESS: The process with PID 2568 (child process of PID 8200) has been terminated.
+
+real	0m19.514s
+user	0m0.031s
+sys	0m0.031s

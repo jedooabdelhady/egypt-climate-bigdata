@@ -1,0 +1,59 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/13 12:54:45 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\hp\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+26/12/13 12:54:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Spark 4.3.0 | session start-up: 24.18 s (excluded from the per-run timings below)
+
+--- input 10%: 26,297 rows, 1.0 MiB ---
+  pandas                0.171 s   (   153,438 rows/s)   keys=6878   reference
+  Hadoop MapReduce      0.260 s   (   101,194 rows/s)   keys=6878   match
+  PySpark RDD           5.692 s   (     4,620 rows/s)   keys=6878   match
+  PySpark DataFrame     0.591 s   (    44,509 rows/s)   keys=6878   match
+
+--- input 25%: 65,743 rows, 2.5 MiB ---
+  pandas                0.201 s   (   327,162 rows/s)   keys=7327   reference
+  Hadoop MapReduce      0.471 s   (   139,617 rows/s)   keys=7327   match
+  PySpark RDD           5.519 s   (    11,912 rows/s)   keys=7327   match
+  PySpark DataFrame     0.521 s   (   126,116 rows/s)   keys=7327   match
+
+--- input 50%: 131,486 rows, 5.0 MiB ---
+  pandas                0.203 s   (   646,485 rows/s)   keys=7425   reference
+  Hadoop MapReduce      0.751 s   (   175,139 rows/s)   keys=7425   match
+  PySpark RDD           5.814 s   (    22,616 rows/s)   keys=7425   match
+  PySpark DataFrame     0.601 s   (   218,797 rows/s)   keys=7425   match
+
+--- input 100%: 262,973 rows, 10.0 MiB ---
+  pandas                0.248 s   ( 1,060,685 rows/s)   keys=7520   reference
+  Hadoop MapReduce      1.169 s   (   225,006 rows/s)   keys=7520   match
+  PySpark RDD           5.953 s   (    44,178 rows/s)   keys=7520   match
+  PySpark DataFrame     0.534 s   (   492,768 rows/s)   keys=7520   match
+
+Median seconds per implementation:
+ implementation  Hadoop MapReduce  PySpark DataFrame  PySpark RDD  pandas
+input                                                                   
+10%                        0.260              0.591        5.692   0.171
+25%                        0.471              0.521        5.519   0.201
+50%                        0.751              0.601        5.814   0.203
+100%                       1.169              0.534        5.952   0.248 
+
+Runtime relative to pandas (lower is faster):
+ implementation  Hadoop MapReduce  PySpark DataFrame  PySpark RDD  pandas
+input                                                                   
+10%                         1.52               3.45        33.21     1.0
+25%                         2.34               2.59        27.47     1.0
+50%                         3.69               2.95        28.58     1.0
+100%                        4.71               2.15        24.01     1.0 
+
+[fig] C:\Users\hp\new\big-data-project\results\figures\phase3_runtime_comparison.png
+[fig] C:\Users\hp\new\big-data-project\results\figures\phase3_scalability.png
+SUCCESS: The process with PID 5932 (child process of PID 3368) has been terminated.
+SUCCESS: The process with PID 3368 (child process of PID 25796) has been terminated.
+SUCCESS: The process with PID 25796 (child process of PID 30028) has been terminated.
+
+real	1m57.519s
+user	0m0.046s
+sys	0m0.031s

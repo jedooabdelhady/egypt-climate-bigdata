@@ -1,0 +1,8 @@
+station_id,station_name,governorate,climate_region,tmax_early,tmax_late,tmax_delta,tmin_delta,range_delta,pct_hot_early,pct_hot_late
+EG000062414,ASWAN,Aswan,Upper Nile Valley,33.84,34.65,0.81,1.93,-1.04,29.46,34.96
+EG000062432,DAKHLA,New Valley,Western Desert Oasis,32.23,32.83,0.6,1.79,-1.08,17.41,21.67
+EGM00062318,ALEXANDRIA INTL,Alexandria,North Coast,25.27,25.66,0.4,0.86,-0.46,0.15,0.14
+EG000062417,SIWA,Matrouh,Western Desert Oasis,29.94,30.33,0.39,1.25,-0.91,6.67,8.82
+EGM00062435,KHARGA,New Valley,Western Desert Oasis,33.1,33.45,0.35,1.55,-1.01,21.76,25.15
+EG000062306,MERSA MATRUH,Matrouh,North Coast,24.49,24.71,0.22,0.75,-0.51,0.04,0.03
+EGM00062387,MINYA,Minya,Middle Nile Valley,30.3,29.87,-0.43,1.34,-1.72,4.96,4.57

@@ -1,0 +1,9 @@
+stage,rows,pct_of_raw_slots
+00_raw_observation_slots,1245500,100.0
+01_drop_missing_values,911666,73.2
+02_drop_failed_quality_flag,911407,73.18
+03_unit_conversion,911407,73.18
+04_drop_duplicates,911407,73.18
+05_drop_out_of_range,911407,73.18
+06_drop_iqr_outliers,909787,73.05
+07_station_day_rows_after_consistency,311323,25.0

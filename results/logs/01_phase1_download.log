@@ -1,0 +1,31 @@
+Downloading 23 Egyptian GHCN-Daily stations -> data\raw/
+  [skip] EG000062306.csv already present (3,453,887 bytes)
+  [skip] EG000062414.csv already present (2,277,289 bytes)
+  [skip] EG000062417.csv already present (3,027,623 bytes)
+  [skip] EG000062432.csv already present (1,482,209 bytes)
+  [skip] EG000062463.csv already present (1,437,188 bytes)
+  [skip] EG000624200.csv already present (171,001 bytes)
+  [skip] EGE00147724.csv already present (917,931 bytes)
+  [skip] EGE00147726.csv already present (2,015,497 bytes)
+  [skip] EGE00147727.csv already present (307,992 bytes)
+  [skip] EGE00147728.csv already present (1,783,491 bytes)
+  [skip] EGE00147729.csv already present (1,076,613 bytes)
+  [skip] EGE00147730.csv already present (2,164,514 bytes)
+  [skip] EGE00147732.csv already present (1,330,342 bytes)
+  [skip] EGE00147733.csv already present (1,647,511 bytes)
+  [skip] EGM00062305.csv already present (1,009,131 bytes)
+  [skip] EGM00062318.csv already present (2,741,702 bytes)
+  [skip] EGM00062337.csv already present (1,516,506 bytes)
+  [skip] EGM00062378.csv already present (229,742 bytes)
+  [skip] EGM00062387.csv already present (1,938,902 bytes)
+  [skip] EGM00062403.csv already present (721,628 bytes)
+  [skip] EGM00062423.csv already present (1,180,583 bytes)
+  [skip] EGM00062435.csv already present (1,937,380 bytes)
+  [skip] EGM00062476.csv already present (612,238 bytes)
+  [ok]   stations_egypt.csv (23 stations)
+
+Done. 23 station files, 34,980,900 bytes (33.4 MiB) in data\raw/
+
+real	0m0.478s
+user	0m0.015s
+sys	0m0.015s

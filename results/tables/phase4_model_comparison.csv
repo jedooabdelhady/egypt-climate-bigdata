@@ -1,0 +1,5 @@
+model,train_seconds,rmse,mae,r2
+Persistence baseline (yesterday's TMAX),0.0,2.3772,1.6582,0.9068
+Linear Regression,4.13,2.2589,1.659,0.9158
+Random Forest,19.67,2.2066,1.6157,0.9197
+Gradient-Boosted Trees,35.32,2.206,1.6141,0.9197

@@ -1,0 +1,16 @@
+input : /c/Users/hp/new/big-data-project/data/clean/mr_input_full.csv
+output: /c/Users/hp/new/big-data-project/results/tables/phase3_mapreduce_output.tsv
+
+real	0m2.752s
+user	0m0.200s
+sys	0m0.294s
+reduce output keys: 7520
+Alexandria	1957-01	7	18.2571	20.0
+Alexandria	1957-03	1	23.9000	23.9
+Alexandria	1957-04	5	22.1000	27.2
+Alexandria	1957-05	1	23.9000	23.9
+Alexandria	1957-06	6	29.3500	31.1
+
+real	0m3.017s
+user	0m0.291s
+sys	0m0.477s

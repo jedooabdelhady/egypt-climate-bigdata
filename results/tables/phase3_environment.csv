@@ -1,0 +1,2 @@
+python,spark,java,platform,processor,spark_master,spark_startup_seconds,repeats_per_measurement
+3.14.4,4.3.0,17 (OpenJDK),Windows 11,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",local[*],24.18,3

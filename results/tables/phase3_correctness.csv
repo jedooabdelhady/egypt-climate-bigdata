@@ -1,0 +1,17 @@
+input,implementation,output_keys,vs_pandas
+10%,pandas,6878,reference
+10%,Hadoop MapReduce,6878,match
+10%,PySpark RDD,6878,match
+10%,PySpark DataFrame,6878,match
+25%,pandas,7327,reference
+25%,Hadoop MapReduce,7327,match
+25%,PySpark RDD,7327,match
+25%,PySpark DataFrame,7327,match
+50%,pandas,7425,reference
+50%,Hadoop MapReduce,7425,match
+50%,PySpark RDD,7425,match
+50%,PySpark DataFrame,7425,match
+100%,pandas,7520,reference
+100%,Hadoop MapReduce,7520,match
+100%,PySpark RDD,7520,match
+100%,PySpark DataFrame,7520,match
