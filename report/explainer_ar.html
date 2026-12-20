@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شرح مشروع تحليل البيانات الضخمة</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 16mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1a1a1a;
+         font-size: 11.6pt; line-height: 1.85; margin: 0; }
+  h1.doc { text-align: center; color: #0b6fa4; font-size: 25pt; margin: 6mm 0 2mm; }
+  p.sub  { text-align: center; color: #5a6b76; font-size: 11pt; margin: 0 0 1mm; line-height: 1.5; }
+  hr.top { border: 0; border-top: 2px solid #0b6fa4; margin: 5mm 0 7mm; }
+  h2 { color: #0b6fa4; font-size: 15.5pt; margin: 7mm 0 2.5mm;
+       border-bottom: 1px solid #c9d4dc; padding-bottom: 1.5mm;
+       break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p  { margin: 0 0 2.6mm; text-align: justify; }
+  ul { margin: 0 0 3mm; padding-right: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 4.5mm;
+          font-size: 10.6pt; break-inside: avoid; }
+  th { background: #0b6fa4; color: #fff; text-align: right; padding: 2.2mm 3mm;
+       font-weight: 600; }
+  td { border: 0.4pt solid #c9d4dc; padding: 2.2mm 3mm; vertical-align: middle; }
+  tbody tr:nth-child(even) { background: #eef3f7; }
+  td.k { font-weight: 700; white-space: nowrap; }
+  .en { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .num { font-weight: 700; }
+  .quote { text-align: center; color: #0b6fa4; font-weight: 700; font-size: 13pt;
+           margin: 3.5mm 0 4mm; line-height: 1.6; }
+  .box { border-right: 3.5pt solid #b4532a; background: #fdf3ec;
+         padding: 3mm 4mm; margin: 3.5mm 0 4.5mm; font-weight: 600; color: #b4532a;
+         break-inside: avoid; }
+  .box.blue { border-right-color: #0b6fa4; background: #eef3f7; color: #0b6fa4; }
+  .foot { text-align: center; color: #5a6b76; font-size: 9pt; margin-top: 9mm;
+          border-top: 1px solid #c9d4dc; padding-top: 3mm; }
+  section { break-inside: auto; }
+</style>
+</head>
+<body>
+
+<h1 class="doc">مشروع تحليل البيانات الضخمة</h1>
+<p class="sub">شرح مبسّط للفريق — اقراهو قبل المناقشة</p>
+<p class="sub">مناخ مصر خلال ١٤٠ سنة · بيانات <span class="en">NOAA</span></p>
+<hr class="top">
+
+<h2>١. المشروع ده شنو مادياً؟</h2>
+<p>تلات حاجات، مش حاجة واحدة:</p>
+<table>
+  <thead><tr><th style="width:26%">الحاجة</th><th>شنو هي</th></tr></thead>
+  <tbody>
+    <tr><td class="k">كود</td><td>ملفات <span class="en">Python</span> بتشتغل وبتطلّع نتائج</td></tr>
+    <tr><td class="k">تقرير</td><td>ملف <span class="en">PDF</span> من ١٣ صفحة فيهو النتائج مشروحة</td></tr>
+    <tr><td class="k">رسوم وجداول</td><td>١٤ رسم و٢٤ جدول طلعوا من الكود</td></tr>
+  </tbody>
+</table>
+<p>اللي بنسلّمو وبنناقش فيهو هو <strong>التقرير</strong>. والكود هو اللي <strong>أثبت</strong> الأرقام اللي فيهو.</p>
+
+<h2>٢. المادة دي بتدرّس شنو أصلاً؟</h2>
+<p>كلمة <span class="en">Big Data</span> معناها: بيانات أكبر من إنها تتحلّل في جهاز واحد عادي.</p>
+<p>لو عندك ١٠٠ صف في <span class="en">Excel</span>، تفتح <span class="en">Excel</span> وخلاص. لكن لو عندك مليار صف؟ <span class="en">Excel</span> حيقف. عشان كده اخترعوا أدوات بتقسّم الشغل على أجهزة كتيرة في نفس الوقت.</p>
+<p>المادة بتدرّس الأدوات دي، والمشروع هو إنك تثبت إنك عارف تستخدمها.</p>
+
+<h2>٣. إحنا عملنا شنو؟</h2>
+<p>جبنا قراءات الطقس في مصر من مصدر عالمي مفتوح اسمو <span class="en">NOAA</span> — ٢٣ محطة أرصاد، من سنة ١٨٨٤ لحدي ٢٠٢٦.</p>
+<p>كل سطر في البيانات معناهو حاجة زي كده:</p>
+<p class="quote">محطة أسوان · يوم ١٥ مارس ٢٠١٩ · الحرارة العظمى ٣٨ درجة</p>
+<p>وعندنا <span class="num">٩١١٬٦٦٧</span> سطر زي ده. والسؤال: المناخ اتغير كيف خلال ١٤٠ سنة؟</p>
+<table>
+  <thead><tr><th style="width:12%">المرحلة</th><th style="width:52%">عملنا شنو</th><th>الأداة</th></tr></thead>
+  <tbody>
+    <tr><td class="k">١</td><td>نزّلنا البيانات وخزّناها</td><td><span class="en">Hadoop HDFS</span></td></tr>
+    <tr><td class="k">٢</td><td>نضّفنا البيانات وحلّلناها ورسمنا</td><td><span class="en">PySpark + Spark SQL</span></td></tr>
+    <tr><td class="k">٣</td><td>عملنا نفس التحليل مرتين وقارنّا السرعة</td><td><span class="en">MapReduce</span> مقابل <span class="en">Spark</span></td></tr>
+    <tr><td class="k">٤</td><td>درّبنا نماذج تتنبأ بالحرارة</td><td><span class="en">Spark MLlib</span></td></tr>
+  </tbody>
+</table>
+
+<h2>٤. <span class="en">MapReduce</span> — دي قلب المشروع</h2>
+<p>تخيل عندك ٣٠٠ ألف ورقة صغيرة مرمية في أرضية قاعة. كل ورقة مكتوب فيها اسم محطة وتاريخ ودرجة حرارة. وعايز تعرف متوسط الحرارة في كل محافظة في كل شهر.</p>
+<p>لو إنت لوحدك حتقعد شهر. فبنعمل كده:</p>
+<h3>الخطوة ١ — <span class="en">Map</span> (التوزيع)</h3>
+<p>عشرة ناس، كل واحد ياخد كومة أوراق، ويكتب على كل ورقة تصنيف: <span class="en">أسوان|2019-03</span>.</p>
+<h3>الخطوة ٢ — <span class="en">Shuffle</span> (التجميع)</h3>
+<p>كل الأوراق اللي عليها نفس التصنيف بتتحط في نفس الصندوق. كل صندوق يعني محافظة واحدة في شهر واحد.</p>
+<h3>الخطوة ٣ — <span class="en">Reduce</span> (الحساب)</h3>
+<p>واحد بياخد صندوق واحد، يجمع الأرقام ويقسم على العدد. خلاص، طلع المتوسط.</p>
+<div class="box blue">ده <span class="en">MapReduce</span> حرفياً. مافي أكتر من كده.</div>
+<h3>والـ <span class="en">Combiner</span> شنو؟</h3>
+<p>بدل ما كل واحد من العشرة يبعت ٣٠ ألف ورقة للصناديق، هو بيجمّع محلياً الأول: «عندي ٥٠ ورقة لأسوان-مارس، مجموعهم ١٩٠٠» — ويبعت ورقة واحدة بدل ٥٠. نفس النتيجة، بس حركة أقل بكتير.</p>
+
+<h2>٥. أهم نقطة في المشروع كلو</h2>
+<p>السؤال: ليه بنخزّن <strong>(المجموع والعدد)</strong> بدل ما نخزّن المتوسط على طول؟</p>
+<p>لأن <strong>المتوسطات ما بتتجمّع</strong>. مثال:</p>
+<ul>
+  <li>شخص حسب متوسط ٩٠ ورقة، طلع ٣٠</li>
+  <li>شخص حسب متوسط ١٠ أوراق، طلع ٤٠</li>
+  <li>متوسط الاتنين <strong>مش ٣٥</strong> — الصح ٣١، لأن الأول عندو أوراق أكتر بكتير</li>
+</ul>
+<p>عشان كده بنخزّن المجموع والعدد، ونقسم في الآخر بس.</p>
+<div class="box">دي أكتر نقطة متوقع الدكتور يسأل فيها. لو حد في الفريق فهمها، خلاص.</div>
+
+<h2>٦. و<span class="en">Spark</span> شنو؟</h2>
+<p>نفس الفكرة بالظبط، بس أحدث. الفرق الرئيسي إن <span class="en">Hadoop MapReduce</span> بيكتب النتائج على الهارد بين كل خطوة وخطوة، فبيبقى بطيء. أما <span class="en">Spark</span> فبيخليها في الذاكرة، فبيبقى أسرع بكتير.</p>
+<h3>واللي إحنا عملناهو فعلاً</h3>
+<p>حسبنا نفس الحاجة بالظبط بأربع طرق مختلفة، وقارنّا. وطلعت حاجتين:</p>
+<p><strong>أولاً:</strong> الأربعة طلّعوا نفس الـ <span class="en">7,520</span> نتيجة، حرف بحرف. وده بيثبت إنو كودنا صحيح.</p>
+<p><strong>ثانياً:</strong> السرعة مختلفة — والزمن بالثواني:</p>
+<table>
+  <thead><tr><th style="width:26%">حجم البيانات</th><th><span class="en">Hadoop MapReduce</span></th><th><span class="en">Spark</span></th></tr></thead>
+  <tbody>
+    <tr><td class="k">١٠٪</td><td><span class="en">0.26</span></td><td><span class="en">0.59</span></td></tr>
+    <tr><td class="k">٢٥٪</td><td><span class="en">0.47</span></td><td><span class="en">0.52</span></td></tr>
+    <tr><td class="k">٥٠٪</td><td><span class="en">0.75</span></td><td><span class="en">0.60</span></td></tr>
+    <tr><td class="k">١٠٠٪</td><td><strong><span class="en">1.17</span></strong></td><td><strong><span class="en">0.53</span></strong></td></tr>
+  </tbody>
+</table>
+<div class="box blue"><span class="en">MapReduce</span> بطؤو بيزيد كل ما البيانات تكبر. <span class="en">Spark</span> ثابت تقريباً. يعني <span class="en">Spark</span> بيكسب كل ما البيانات تكبر — ودي خلاصة المشروع الهندسية.</div>
+
+<h2>٧. أهم نتيجة علمية</h2>
+<p class="quote">الليل في مصر بيسخن أسرع من النهار ٤ مرات</p>
+<p>قارنّا فترتين: ١٩٦١–١٩٩٠ مقابل ١٩٩٦–٢٠٢٥.</p>
+<ul>
+  <li>حرارة النهار (العظمى) ارتفعت <strong>٠٫٣٣+ درجة</strong></li>
+  <li>حرارة الليل (الصغرى) ارتفعت <strong>١٫٣٥+ درجة</strong></li>
+</ul>
+<p>ودي حصلت في <strong>كل محطة</strong>، مش محطة واحدة بالصدفة.</p>
+<p>ونتيجة تانية: الأيام اللي بتتجاوز ٤٠ درجة زادت من <strong>١٨٫٧</strong> لـ <strong>٣٢٫٢</strong> يوم في السنة لكل محطة. وأسوان لوحدها من <strong>٧٢</strong> لـ <strong>١٠٠</strong> يوم.</p>
+
+<h2>٨. بكرة تفتحوا شنو بالظبط؟</h2>
+<p>ده أهم سؤال عملي. الإجابة: <strong>حاجتين بس، مش أكتر.</strong></p>
+<table>
+  <thead><tr><th style="width:17%">الترتيب</th><th style="width:25%">تفتح شنو</th><th>تعمل بيهو شنو</th></tr></thead>
+  <tbody>
+    <tr><td class="k">الأساسي</td><td class="k">ملف التقرير <span class="en">PDF</span></td>
+        <td>ده اللي بتناقشوا فيهو. ١٣ صفحة فيها كل النتائج والرسوم. كل واحد يفتح على قسمو لما يجي دورو.</td></tr>
+    <tr><td class="k">لو طلب الكود</td><td class="k">نوتبوك رقم ٣</td>
+        <td>ملف <span class="en">03_phase3_mapreduce_vs_spark</span> — فيهو الكود والنتيجة تحتيهو محفوظة. يعني بيشوف الكود اشتغل فعلاً من غير ما تشغّلو قدامو.</td></tr>
+  </tbody>
+</table>
+<div class="box">ما تفتح الـ <span class="en">zip</span> قدام الدكتور، وما تحاول تشغّل الكود لايف. لو النت فصل أو طلع خطأ تكون كسرت المناقشة على نفسك.</div>
+<p>لو طلب يشوف رسم معيّن، الرسوم كلها جوة مجلد <span class="en">results/figures</span> — بس عادةً الرسوم اللي في التقرير نفسو بتكفي.</p>
+
+<h3>طيب الـ <span class="en">zip</span> ده شنو وليه كبير؟</h3>
+<p>الـ <span class="en">zip</span> هو المشروع كلو مضغوط في ملف واحد — الكود والتقرير والرسوم والجداول وسجلات التشغيل. ده اللي بيترفع في استمارة التسليم، لأن الجامعة عايزة المشروع كامل مش التقرير بس.</p>
+<p>يعني: <strong>الـ <span class="en">zip</span> للتسليم، والتقرير للمناقشة.</strong> حاجتين مختلفتين.</p>
+<table>
+  <thead><tr><th style="width:30%">الحاجة</th><th>بتستخدم متى</th></tr></thead>
+  <tbody>
+    <tr><td class="k">ملف الـ <span class="en">zip</span></td><td>ترفعو في استمارة التسليم</td></tr>
+    <tr><td class="k">التقرير <span class="en">PDF</span></td><td>تفتحو وتناقش فيهو</td></tr>
+    <tr><td class="k">الورقة دي</td><td>تقراها قبل المناقشة عشان تفهم</td></tr>
+    <tr><td class="k">ملف <span class="en">TEAM_SPLIT</span></td><td>كل واحد يعرف نصيبو منو</td></tr>
+  </tbody>
+</table>
+
+<h2>٩. المناقشة حتمشي كيف؟</h2>
+<p>الدكتور بيسأل كل واحد عن جزئو، وممكن يسأل سؤال عام للكل. الخطة:</p>
+<table>
+  <thead><tr><th style="width:9%">#</th><th>اعمل شنو</th></tr></thead>
+  <tbody>
+    <tr><td class="k">١</td><td>اقرا الورقة دي كاملة — ١٠ دقايق وتفهم المشروع كلو</td></tr>
+    <tr><td class="k">٢</td><td>افتح ملف <span class="en">TEAM_SPLIT</span> ودوّر على اسمك — فيهو نصيبك والأسئلة المتوقعة</td></tr>
+    <tr><td class="k">٣</td><td>اقرا قسمك في التقرير (رقمو مكتوب جنب اسمك)</td></tr>
+    <tr><td class="k">٤</td><td>احفظ النتايج اللي في البند ٧ — دي الكل لازم يعرفها مش بس صاحب القسم</td></tr>
+  </tbody>
+</table>
+<h3>لو سألك سؤال مش في نصيبك</h3>
+<p>قول <strong>«ده نصيب فلان»</strong> وحوّلو ليهو. أحسن مية مرة من إنك تخمّن غلط.</p>
+<h3>لو ما عارف الإجابة خالص</h3>
+<p>قول <strong>«ما متأكد من الرقم ده بالظبط، بس موجود في التقرير»</strong>. الصراحة أحسن من الاختراع — خصوصاً إنو كل رقم في التقرير جاي من ملف نتائج حقيقي، فلو خمّنت حتتناقض مع ورقتك نفسها.</p>
+
+<p class="foot">كل الأرقام في الورقة دي مأخوذة من ملفات النتائج الحقيقية للمشروع</p>
+
+</body>
+</html>
