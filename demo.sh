@@ -18,13 +18,33 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 PY="${PYTHON:-python}"
 BOLD=$'\033[1m'; CYAN=$'\033[36m'; GREEN=$'\033[32m'; RED=$'\033[31m'; OFF=$'\033[0m'
 
+MISSING=0
 for f in data/clean/mr_input_full.csv data/clean/station_day.parquet; do
-  if [ ! -e "$f" ]; then
-    echo "${RED}Missing ${f}${OFF}"
-    echo "The cleaned data is not on this machine. Run:  bash run_all.sh"
-    exit 1
-  fi
+  [ -e "$f" ] || { echo "${RED}Missing ${f}${OFF}"; MISSING=1; }
 done
+if [ "${MISSING}" = "1" ]; then
+  cat <<'MSG'
+
+The cleaned data is not on this machine.
+
+It is deliberately left out of the repository and the submission zip (it is
+33 MiB of raw NOAA files plus what we derive from them), so a fresh copy of
+the project does not carry it. Two ways to get it:
+
+  1. Unzip demo_data.zip into this folder, so that data/clean/ exists.
+     That is the quick way and needs no internet.
+
+  2. Rebuild it from source:  bash run_all.sh
+     That re-downloads from NOAA and re-runs the pipeline. It needs
+     internet and several minutes.
+
+MSG
+  exit 1
+fi
+
+# Spark is optional here: part 1 is plain Python and must still run without it.
+HAVE_SPARK=1
+"${PY}" -c "import pyspark" 2>/dev/null || HAVE_SPARK=0
 
 echo
 echo "${BOLD}${CYAN}=====  1. Hadoop MapReduce  =====${OFF}"
@@ -33,6 +53,16 @@ echo
 bash src/phase3_comparison/run_local_streaming.sh
 
 echo
+if [ "${HAVE_SPARK}" = "0" ]; then
+  echo "${BOLD}${CYAN}=====  2. Spark SQL  =====${OFF}"
+  echo "${RED}PySpark is not installed on this machine, so this part is skipped.${OFF}"
+  echo "Install it with:  pip install pyspark"
+  echo "The Spark results are in results/tables/ and in notebook 03 either way."
+  echo
+  echo "${BOLD}${GREEN}=====  Done (MapReduce only)  =====${OFF}"
+  exit 0
+fi
+
 echo "${BOLD}${CYAN}=====  2. The same thing in Spark SQL  =====${OFF}"
 echo
 "${PY}" - <<'PYEOF'
