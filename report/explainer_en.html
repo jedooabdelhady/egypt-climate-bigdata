@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Big Data Analytics Project — Team Briefing</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 16mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a;
+         font-size: 11pt; line-height: 1.6; margin: 0; }
+  h1.doc { text-align: center; color: #0b6fa4; font-size: 24pt; margin: 6mm 0 2mm; }
+  p.sub  { text-align: center; color: #5a6b76; font-size: 10.5pt; margin: 0 0 1mm; }
+  hr.top { border: 0; border-top: 2px solid #0b6fa4; margin: 5mm 0 7mm; }
+  h2 { color: #0b6fa4; font-size: 15pt; margin: 7mm 0 2.5mm;
+       border-bottom: 1px solid #c9d4dc; padding-bottom: 1.5mm; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 4.5mm 0 1.5mm; break-after: avoid; }
+  p  { margin: 0 0 2.6mm; }
+  ul { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 4.5mm;
+          font-size: 10.2pt; break-inside: avoid; }
+  th { background: #0b6fa4; color: #fff; text-align: left; padding: 2.2mm 3mm; font-weight: 600; }
+  td { border: 0.4pt solid #c9d4dc; padding: 2.2mm 3mm; vertical-align: middle; }
+  tbody tr:nth-child(even) { background: #eef3f7; }
+  td.k { font-weight: 700; white-space: nowrap; }
+  td.n { font-variant-numeric: tabular-nums; }
+  .quote { text-align: center; color: #0b6fa4; font-weight: 700; font-size: 12.5pt;
+           margin: 3.5mm 0 4mm; }
+  .box { border-left: 3.5pt solid #b4532a; background: #fdf3ec; padding: 3mm 4mm;
+         margin: 3.5mm 0 4.5mm; font-weight: 600; color: #b4532a; break-inside: avoid; }
+  .box.blue { border-left-color: #0b6fa4; background: #eef3f7; color: #0b6fa4; }
+  code { font-family: Consolas, monospace; font-size: 9.8pt; background: #f2f5f7;
+         padding: 0.4mm 1.2mm; border-radius: 2px; }
+  .foot { text-align: center; color: #5a6b76; font-size: 9pt; margin-top: 9mm;
+          border-top: 1px solid #c9d4dc; padding-top: 3mm; }
+</style>
+</head>
+<body>
+
+<h1 class="doc">Big Data Analytics — Final Project</h1>
+<p class="sub">Team briefing — read this before the defence</p>
+<p class="sub">A century and a half of Egyptian weather · NOAA GHCN-Daily</p>
+<hr class="top">
+
+<h2>1. What is this project, physically?</h2>
+<p>Three things, not one:</p>
+<table>
+  <thead><tr><th style="width:26%">Item</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Code</td><td>Python scripts that run and produce results</td></tr>
+    <tr><td class="k">Report</td><td>A 13-page PDF explaining the results</td></tr>
+    <tr><td class="k">Figures &amp; tables</td><td>14 figures and 24 tables, all produced by the code</td></tr>
+  </tbody>
+</table>
+<p>The <strong>report</strong> is what we submit and what we are examined on. The code is what <strong>proves</strong> the numbers in it.</p>
+
+<h2>2. What is this course actually about?</h2>
+<p>"Big Data" means data too large to analyse on one ordinary machine.</p>
+<p>With 100 rows you open Excel and you are done. With a billion rows Excel stops. So tools were built that split the work across many machines at once. This course teaches those tools, and the project is where we show we can use them.</p>
+
+<h2>3. What did we do?</h2>
+<p>We took weather-station readings for Egypt from NOAA, an open international source — 23 stations, from 1884 to 2026.</p>
+<p>One row of the data means something like this:</p>
+<p class="quote">Aswan station · 15 March 2019 · maximum temperature 38 °C</p>
+<p>We have <strong>911,667</strong> such rows. The question: how has Egypt's climate changed over 140 years?</p>
+<table>
+  <thead><tr><th style="width:11%">Phase</th><th style="width:49%">What we did</th><th>Tool</th></tr></thead>
+  <tbody>
+    <tr><td class="k">1</td><td>Downloaded the data and stored it</td><td>Hadoop HDFS</td></tr>
+    <tr><td class="k">2</td><td>Cleaned it, analysed it, plotted it</td><td>PySpark + Spark SQL</td></tr>
+    <tr><td class="k">3</td><td>Ran the same analysis twice and compared speed</td><td>MapReduce vs Spark</td></tr>
+    <tr><td class="k">4</td><td>Trained models to predict temperature</td><td>Spark MLlib</td></tr>
+  </tbody>
+</table>
+
+<h2>4. MapReduce — the heart of the project</h2>
+<p>Imagine 300,000 small paper slips scattered across a hall floor. Each slip carries a station name, a date and a temperature. You want the average temperature per governorate per month.</p>
+<p>Alone you would need a month. So instead:</p>
+<h3>Step 1 — Map (distribute)</h3>
+<p>Ten people each take a pile. Each one writes a label on every slip: <code>Aswan|2019-03</code>.</p>
+<h3>Step 2 — Shuffle (group)</h3>
+<p>Every slip with the same label goes into the same box. One box = one governorate in one month.</p>
+<h3>Step 3 — Reduce (compute)</h3>
+<p>One person takes one box, adds the numbers and divides by the count. That is the average.</p>
+<div class="box blue">That is literally MapReduce. There is nothing more to it.</div>
+<h3>And the Combiner?</h3>
+<p>Instead of each of the ten sending 30,000 slips to the boxes, each one adds up locally first: "I have 50 slips for Aswan-March, totalling 1900" — and sends one slip instead of 50. Same answer, far less traffic.</p>
+
+<h2>5. The single most important point</h2>
+<p>Why do we store <strong>(sum, count)</strong> instead of storing the average directly?</p>
+<p>Because <strong>averages do not combine</strong>. For example:</p>
+<ul>
+  <li>One person averages 90 slips and gets 30</li>
+  <li>Another averages 10 slips and gets 40</li>
+  <li>The average of the two is <strong>not 35</strong> — it is 31, because the first has far more slips</li>
+</ul>
+<p>So we carry the sum and the count, and divide only at the very end.</p>
+<div class="box">This is the question most likely to be asked. If one person on the team understands it, we are covered.</div>
+
+<h2>6. And what is Spark?</h2>
+<p>The same idea, but newer. The key difference: Hadoop MapReduce writes results to disk between each step, which is slow. Spark keeps them in memory, which is much faster.</p>
+<h3>What we actually did</h3>
+<p>We computed exactly the same thing four different ways and compared. Two findings came out:</p>
+<p><strong>First:</strong> all four produced the same 7,520 results, key for key. That is what proves the code is correct.</p>
+<p><strong>Second:</strong> the speeds differ. Median seconds:</p>
+<table>
+  <thead><tr><th style="width:26%">Input size</th><th>Hadoop MapReduce</th><th>Spark</th></tr></thead>
+  <tbody>
+    <tr><td class="k">10%</td><td class="n">0.26</td><td class="n">0.59</td></tr>
+    <tr><td class="k">25%</td><td class="n">0.47</td><td class="n">0.52</td></tr>
+    <tr><td class="k">50%</td><td class="n">0.75</td><td class="n">0.60</td></tr>
+    <tr><td class="k">100%</td><td class="n"><strong>1.17</strong></td><td class="n"><strong>0.53</strong></td></tr>
+  </tbody>
+</table>
+<div class="box blue">MapReduce gets slower as the data grows. Spark stays almost flat. So Spark wins as data scales — that is the engineering conclusion of the project.</div>
+
+<h2>7. The headline scientific finding</h2>
+<p class="quote">Egypt's nights are warming four times faster than its days</p>
+<p>Comparing two periods, 1961–1990 against 1996–2025:</p>
+<ul>
+  <li>Daytime (maximum) temperature rose <strong>+0.33 °C</strong></li>
+  <li>Night-time (minimum) temperature rose <strong>+1.35 °C</strong></li>
+</ul>
+<p>And this happened at <strong>every single station</strong>, not one by chance.</p>
+<p>A second finding: days above 40 °C rose from <strong>18.7</strong> to <strong>32.2</strong> per station per year. Aswan alone went from <strong>72</strong> to <strong>100</strong> days.</p>
+
+<h2>8. What exactly do we open tomorrow?</h2>
+<p>This is the practical question. The answer: <strong>two things, no more.</strong></p>
+<table>
+  <thead><tr><th style="width:16%">Priority</th><th style="width:27%">Open this</th><th>Use it for</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Main</td><td class="k">The report PDF</td>
+        <td>This is what we are examined on. 13 pages with every result and figure. Each person opens their own section when their turn comes.</td></tr>
+    <tr><td class="k">If code is asked for</td><td class="k">Phase3_Code_MapReduce_vs_Spark.html</td>
+        <td>Double-click it; it opens in any browser. It shows the code <em>with its saved output underneath</em>, so the examiner sees it genuinely ran — without running anything live.</td></tr>
+  </tbody>
+</table>
+<div class="box">Do not open the zip in front of the examiner, and do not try to run the code live. If the network drops or an error appears, you have broken your own defence. The saved output is already there.</div>
+
+<h3>So what is the zip for?</h3>
+<p>The zip is the whole project compressed into one file — code, report, figures, tables and run logs. It is what gets uploaded to the submission form, because the university wants the complete project, not just the report.</p>
+<p>In short: <strong>the zip is for submitting, the report is for the defence.</strong> Two different things.</p>
+
+<h2>9. How the defence will go</h2>
+<p>The examiner asks each person about their own part, and may ask one general question of everyone.</p>
+<table>
+  <thead><tr><th style="width:8%">#</th><th>Do this</th></tr></thead>
+  <tbody>
+    <tr><td class="k">1</td><td>Read this briefing in full — ten minutes and you understand the whole project</td></tr>
+    <tr><td class="k">2</td><td>Open TEAM_SPLIT and find your name — it lists your part and the likely questions</td></tr>
+    <tr><td class="k">3</td><td>Read your section of the report (the number is next to your name)</td></tr>
+    <tr><td class="k">4</td><td>Memorise the findings in section 7 — everyone needs those, not just one person</td></tr>
+  </tbody>
+</table>
+<h3>If asked something outside your part</h3>
+<p>Say <strong>"that is X's section"</strong> and hand it over. Far better than guessing wrong.</p>
+<h3>If you simply do not know</h3>
+<p>Say <strong>"I am not certain of that figure, but it is in the report."</strong> Honesty beats invention here — every number in the report comes from a real results file, so a guess will contradict your own paper.</p>
+
+<p class="foot">Every number in this briefing is taken from the project's actual results files.</p>
+
+</body>
+</html>
